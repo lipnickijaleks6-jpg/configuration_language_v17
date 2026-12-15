@@ -1,0 +1,22 @@
+" Конфигурация веб-сервера
+
+(def PORT 8080);
+(def WORKERS 4);
+
+@{
+    server = @{
+        port = $PORT$;
+        workers = $WORKERS$;
+        timeout = 30;
+    };
+
+    security = @{
+        ssl = 1;
+        allowedPorts = (80, 443, $PORT$);
+    };
+
+    limits = @{
+        maxConnections = 1000;
+        requestSize = 4096;
+    };
+}

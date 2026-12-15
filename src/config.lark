@@ -1,0 +1,31 @@
+
+start: definition* value
+
+?value: NUMBER          -> number
+      | array
+      | dictionary
+      | constant_ref
+
+array: "(" [value ("," value)*] ")"
+
+dictionary: "@{" [pair (";" pair)* [";"]] "}"
+
+pair: NAME "=" value
+
+definition: "(" DEF NAME value ")" ";"
+
+constant_ref: "$" NAME "$"
+
+DEF: "def"
+
+NUMBER: /[+-]?(?:[1-9][0-9]*|0)(?![0-9])/
+
+NAME: /[a-zA-Z][a-zA-Z0-9]*/
+
+LINE_COMMENT: /"[^\r\n]*/
+MULTILINE_COMMENT: /%\{[\s\S]*?%\}/
+
+%import common.WS
+%ignore WS
+%ignore LINE_COMMENT
+%ignore MULTILINE_COMMENT

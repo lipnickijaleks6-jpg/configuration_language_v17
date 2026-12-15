@@ -1,0 +1,25 @@
+%{
+Конфигурация базы данных
+%}
+
+(def DBPORT 5432);
+(def MAXCONNECTIONS 100);
+
+@{
+    database = @{
+        port = $DBPORT$;
+        connections = $MAXCONNECTIONS$;
+        replicas = 2;
+    };
+
+    backup = @{
+        enabled = 1;
+        interval = 24;
+        retention = (7, 14, 30);
+    };
+
+    cache = @{
+        enabled = 1;
+        size = 2048;
+    };
+}
