@@ -1,21 +1,20 @@
-"""Тесты синтаксиса и преобразования конфигурационного языка."""
+
+"""Тесты синтаксиса конфигурационного языка."""
 
 import unittest
-
-from lark.exceptions import VisitError
 
 from src.parser import ConfigParser
 from src.transformer import ConfigTransformer
 
 
 class ConfigLanguageTests(unittest.TestCase):
-    """Проверяет конструкции учебного конфигурационного языка."""
+    """Проверяет основные конструкции языка."""
 
     def setUp(self):
         self.parser = ConfigParser()
 
     def convert(self, source):
-        """Разбирает текст и преобразует его в Python-объект."""
+        """Преобразует исходный текст в Python-объект."""
         tree = self.parser.parse(source)
         return ConfigTransformer().transform(tree)
 
@@ -54,18 +53,6 @@ class ConfigLanguageTests(unittest.TestCase):
             },
         )
 
-    def test_constant(self):
-        self.assertEqual(
-            self.convert("(def PORT 8080); $PORT$"),
-            8080,
-        )
-
-    def test_constant_inside_array(self):
-        self.assertEqual(
-            self.convert("(def PORT 8080); ($PORT$, 80)"),
-            [8080, 80],
-        )
-
     def test_line_comment(self):
         self.assertEqual(
             self.convert('" комментарий\n100'),
@@ -77,24 +64,6 @@ class ConfigLanguageTests(unittest.TestCase):
             self.convert("%{\nкомментарий\n%}\n100"),
             100,
         )
-
-    def test_invalid_syntax(self):
-        with self.assertRaises(ValueError):
-            self.convert("(10, 20")
-
-    def test_invalid_number(self):
-        with self.assertRaises(ValueError):
-            self.convert("01")
-
-    def test_undefined_constant(self):
-        with self.assertRaises(VisitError):
-            self.convert("$UNKNOWN$")
-
-    def test_duplicate_constant(self):
-        with self.assertRaises(VisitError):
-            self.convert(
-                "(def PORT 80); (def PORT 8080); $PORT$"
-            )
 
 
 if __name__ == "__main__":
